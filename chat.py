@@ -12,7 +12,7 @@ def load_history(path=HISTORY_FILE, show=print):
     if not path.exists():
         return []  # first run: nothing to remember yet
     try:
-        history = json.loads(path.read_text())
+        history = json.loads(path.read_text(encoding="utf-8"))
         assert isinstance(history, list) and all(m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str) for m in history)
         return history
     except (ValueError, AssertionError, AttributeError):  # not JSON, or not a list of messages
@@ -21,7 +21,7 @@ def load_history(path=HISTORY_FILE, show=print):
 
 
 def save_history(history, path=HISTORY_FILE):
-    path.write_text(json.dumps(history, indent=2))
+    path.write_text(json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def chat_loop(model=DEFAULT_MODEL, ask=input, show=print, path=HISTORY_FILE, **agent_args):

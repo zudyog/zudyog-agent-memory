@@ -45,3 +45,12 @@ def test_damaged_or_wrong_file_starts_a_new_chat(tmp_path):
         path.write_text(text)
         assert load_history(path, shown.append) == []
     assert len(shown) == 3 and "damaged" in shown[0]
+
+
+def test_non_english_text_is_saved_readable(tmp_path):
+    path = tmp_path / "chat.json"
+    questions = iter(["पुणे में तापमान? 30°C", "quit"])
+    chat_loop(ask=lambda _: next(questions), show=lambda *a: None, path=path, chat_fn=lambda **kw: reply("ठीक है"), log=lambda _: None)
+    text = path.read_text(encoding="utf-8")
+    assert "पुणे" in text and "°C" in text and "\\u" not in text
+    assert load_history(path)[0]["content"] == "पुणे में तापमान? 30°C"
