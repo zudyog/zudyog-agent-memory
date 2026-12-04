@@ -4,8 +4,9 @@ A small AI agent that runs on your own computer with [Ollama](https://ollama.com
 questions**. Ask "What is the temperature in Pune right now, in Fahrenheit?", then just "and in Mumbai?", and it understands the
 follow-up. The weather tool needs internet: it sends the city name to [Open-Meteo](https://open-meteo.com).
 
-This builds on the first zUdyog build-along, which created the tool-calling agent:
-https://github.com/zudyog/zudyog-tool-calling-agent (video: https://youtu.be/RPjJO2PWHaU). Watch that first if you are new to this.
+This is the next part of a zUdyog build-along. The previous video, "बिना API key AI agent कैसे बनाएँ? Ollama + Python, शुरू से"
+(https://youtu.be/RPjJO2PWHaU), built the tool-calling agent (code: https://github.com/zudyog/zudyog-tool-calling-agent).
+You do not need it to follow this one: this repo has the complete code.
 Companion to the zUdyog video (https://www.zudyog.com).
 
 ## What you need
@@ -31,7 +32,7 @@ Companion to the zUdyog video (https://www.zudyog.com).
 ```
 python chat.py                        # chat with the default model, qwen3
 python chat.py qwen3:4b               # or another model you pulled
-python agent.py                       # the single question from video 1, no memory
+python agent.py                       # the original single-question agent, no memory
 ```
 Type a question and press Enter. Type `quit` (or an empty line) to stop.
 
